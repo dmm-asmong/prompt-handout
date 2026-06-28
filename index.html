@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>바이브코딩 프롬프트 핸드아웃 | 서울평생교육진흥원</title>
+  <meta name="description" content="서울평생교육진흥원 바이브코딩 특강 수강생을 위한 프롬프트 핸드아웃. 프롬프트 템플릿 10선과 실전 팁을 제공합니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1A2E5A;
+      --blue: #3A7BD5;
+      --gold: #F5A623;
+      --bg: #F8F9FC;
+      --surface: #FFFFFF;
+      --surface-hover: #F0F3F9;
+      --text: #1A2E5A;
+      --text-secondary: #5A6A8A;
+      --text-muted: #8A96B0;
+      --border: #E2E8F0;
+      --code-bg: #1E293B;
+      --code-text: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(26, 46, 90, 0.06);
+      --shadow-md: 0 4px 16px rgba(26, 46, 90, 0.08);
+      --shadow-lg: 0 8px 32px rgba(26, 46, 90, 0.12);
+      --shadow-glow: 0 0 24px rgba(58, 123, 213, 0.15);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-hover: #293548;
+      --text: #E2E8F0;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border: #334155;
+      --code-bg: #0D1520;
+      --code-text: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --shadow-glow: 0 0 24px rgba(58, 123, 213, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Top Header ─── */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .top-header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .top-header .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .top-header .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ─── Side Navigation ─── */
+    .side-nav {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 260px;
+      height: calc(100vh - 64px);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 0;
+      overflow-y: auto;
+      z-index: 900;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .side-nav .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      padding: 8px 20px;
+      margin-top: 8px;
+    }
+
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      transition: all var(--transition);
+      border-left: 3px solid transparent;
+    }
+
+    .side-nav a:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .side-nav a.active {
+      color: var(--blue);
+      font-weight: 600;
+      border-left-color: var(--blue);
+      background: rgba(58, 123, 213, 0.06);
+    }
+
+    .side-nav a .nav-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .side-nav a.active .nav-num {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* ─── Main Content ─── */
+    .main-content {
+      margin-left: 260px;
+      margin-top: 64px;
+      padding: 40px 48px 80px;
+      max-width: 960px;
+      transition: margin var(--transition);
+    }
+
+    /* ─── Hero Section ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #243B6A 50%, var(--blue) 100%);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      color: #fff;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(245, 166, 35, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(58, 123, 213, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 166, 35, 0.2);
+      border: 1px solid rgba(245, 166, 35, 0.3);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 15px;
+      opacity: 0.85;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .hero .tool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .tool-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-chip code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    /* ─── Section ─── */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-number {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ─── Table ─── */
+    .table-wrap {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-wrap th {
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 14px 16px;
+      text-align: left;
+    }
+
+    .table-wrap td {
+      padding: 12px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .table-wrap tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-wrap tr:hover td {
+      background: var(--surface-hover);
+    }
+
+    .table-wrap td strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .table-wrap td strong {
+      color: var(--blue);
+    }
+
+    /* ─── 4요소 Cards ─── */
+    .four-elements {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .element-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .element-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .element-card .el-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .element-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .element-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .element-card .el-example {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--surface-hover);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-style: italic;
+      border-left: 3px solid var(--gold);
+    }
+
+    /* ─── Prompt Card ─── */
+    .prompt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+    }
+
+    .prompt-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .prompt-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--surface-hover);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+
+    .prompt-card-header:hover {
+      background: var(--border);
+    }
+
+    .prompt-card-header .left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prompt-num {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .prompt-card-header .title {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .prompt-card-header .chevron {
+      font-size: 18px;
+      transition: transform var(--transition);
+      color: var(--text-muted);
+    }
+
+    .prompt-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .prompt-card-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .prompt-card.open .prompt-card-body {
+      max-height: 800px;
+    }
+
+    .prompt-code-wrap {
+      position: relative;
+      margin: 16px 20px 20px;
+    }
+
+    .prompt-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--radius);
+      padding: 20px;
+      padding-right: 56px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      tab-size: 2;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+      color: var(--code-text);
+      font-size: 16px;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .copy-btn.copied {
+      background: rgba(72, 187, 120, 0.2);
+      border-color: rgba(72, 187, 120, 0.3);
+      color: #48BB78;
+    }
+
+    /* ─── Quick Fix Table ─── */
+    .quick-fix-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quick-fix-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-fix-item:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .fix-situation {
+      flex-shrink: 0;
+      background: rgba(245, 166, 35, 0.1);
+      border: 1px solid rgba(245, 166, 35, 0.2);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .fix-prompt-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .fix-prompt-text {
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-secondary);
+      background: var(--surface-hover);
+      padding: 8px 12px;
+      border-radius: 8px;
+      flex: 1;
+      min-width: 0;
+      word-break: break-all;
+    }
+
+    .fix-copy-btn {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+
+    .fix-copy-btn:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .fix-copy-btn.copied {
+      background: #48BB78;
+      color: #fff;
+      border-color: #48BB78;
+    }
+
+    /* ─── Checklist ─── */
+    .checklist-section {
+      margin-top: 12px;
+    }
+
+    .checklist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+      transition: all var(--transition);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checklist-card:hover {
+      background: var(--surface-hover);
+    }
+
+    .checklist-card.checked {
+      border-color: rgba(72, 187, 120, 0.3);
+      background: rgba(72, 187, 120, 0.04);
+    }
+
+    .checklist-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .checklist-card label {
+      font-size: 14px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .checklist-card.checked label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* ─── Workbook (업무 적용 체크리스트) ─── */
+    .workbook {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .workbook h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .workbook .field {
+      margin-bottom: 16px;
+    }
+
+    .workbook .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .workbook .field textarea,
+    .workbook .field input,
+    .workbook .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      transition: border var(--transition);
+      resize: vertical;
+    }
+
+    .workbook .field textarea:focus,
+    .workbook .field input:focus,
+    .workbook .field select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(58, 123, 213, 0.1);
+    }
+
+    .workbook .field textarea {
+      min-height: 60px;
+    }
+
+    .workbook-save-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .workbook-save-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ─── Footer Quote ─── */
+    .footer-quote {
+      text-align: center;
+      padding: 40px;
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-quote blockquote {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    [data-theme="dark"] .footer-quote blockquote {
+      color: var(--blue);
+    }
+
+    .footer-quote .footer-meta {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ─── Color Chips ─── */
+    .color-chips {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .color-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .color-chip:hover {
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .color-chip code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ─── Toast ─── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ─── Mobile Hamburger ─── */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 899;
+    }
+
+    /* ─── Scroll to top ─── */
+    .scroll-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 44px;
+      height: 44px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all var(--transition);
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .side-nav {
+        transform: translateX(-100%);
+        width: 280px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .side-nav.open {
+        transform: translateX(0);
+      }
+
+      .nav-overlay.open {
+        display: block;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 24px 16px 80px;
+      }
+
+      .hero {
+        padding: 32px 24px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .four-elements {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-fix-item {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .fix-situation {
+        min-width: auto;
+      }
+
+      .color-chips {
+        flex-direction: column;
+      }
+
+      .top-header .logo span.desktop-only {
+        display: none;
+      }
+    }
+
+    /* ─── Print ─── */
+    @media print {
+
+      .top-header,
+      .side-nav,
+      .copy-btn,
+      .fix-copy-btn,
+      .scroll-top,
+      .header-btn,
+      .menu-toggle {
+        display: none !important;
+      }
+
+      .main-content {
+        margin-left: 0;
+        margin-top: 0;
+        padding: 0;
+      }
+
+      .prompt-card-body {
+        max-height: none !important;
+      }
+
+      .prompt-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="logo">
+      <button class="menu-toggle" onclick="toggleMobileNav()" aria-label="메뉴 열기">☰</button>
+      <div class="logo-icon">V</div>
+      <span>바이브코딩 핸드아웃 <span class="desktop-only">| 서울평생교육진흥원</span></span>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" onclick="toggleTheme()" id="themeBtn">🌙 다크모드</button>
+      <button class="header-btn" onclick="expandAll()">📂 모두 펼치기</button>
+    </div>
+  </header>
+
+  <!-- Side Nav Overlay (mobile) -->
+  <div class="nav-overlay" id="navOverlay" onclick="toggleMobileNav()"></div>
+
+  <!-- Side Navigation -->
+  <nav class="side-nav" id="sideNav">
+    <div class="nav-label">목차</div>
+    <a href="#tools" data-section="tools">
+      <span class="nav-num">1</span> 오늘의 도구 역할
+    </a>
+    <a href="#four-elements" data-section="four-elements">
+      <span class="nav-num">2</span> 프롬프트 4요소
+    </a>
+    <a href="#templates" data-section="templates">
+      <span class="nav-num">3</span> 프롬프트 템플릿 10선
+    </a>
+    <a href="#quick-fix" data-section="quick-fix">
+      <span class="nav-num">4</span> 막혔을 때 바로 쓰는 문장
+    </a>
+    <a href="#workbook" data-section="workbook">
+      <span class="nav-num">5</span> 업무 적용 체크리스트
+    </a>
+    <a href="#checklist" data-section="checklist">
+      <span class="nav-num">6</span> 제출 전 10초 점검
+    </a>
+
+
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge">📋 수강생 핸드아웃</div>
+      <h1>바이브코딩 프롬프트 핸드아웃</h1>
+      <p>서울평생교육진흥원 바이브코딩 특강<br>
+        프롬프트를 클릭 한 번으로 복사하고, 바로 AI Studio에 붙여넣으세요.</p>
+      <div class="tool-chips">
+        <div class="tool-chip">🛠️ 작업 도구 <code>aistudio.google.com</code></div>
+        <div class="tool-chip">📝 학습 도구 <code>codepen.io</code></div>
+      </div>
+    </div>
+
+    <!-- Section 1: 오늘의 도구 역할 -->
+    <section class="section" id="tools">
+      <div class="section-header">
+        <div class="section-number">1</div>
+        <h2 class="section-title">오늘의 도구 역할</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>도구</th>
+              <th>역할</th>
+              <th>언제 사용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Google AI Studio</strong></td>
+              <td>작업 도구</td>
+              <td>코드 생성, 기능 추가, 오류 수정</td>
+            </tr>
+            <tr>
+              <td><strong>AI Studio Chat Mode</strong></td>
+              <td>대화형 코드 생성</td>
+              <td>Gemini와 같은 대화형 AI</td>
+            </tr>
+            <tr>
+              <td><strong>AI Studio Build Mode</strong></td>
+              <td>프롬프트 → 앱 생성 + 미리보기</td>
+              <td>풀페이지 제작과 기능 추가</td>
+            </tr>
+            <tr>
+              <td><strong>CodePen</strong></td>
+              <td>학습 도구</td>
+              <td>HTML/CSS/JS 구조 확인, 색상·텍스트 직접 수정</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini</strong></td>
+              <td>보조 참고</td>
+              <td>필요할 때 사용</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: 프롬프트 4요소 -->
+    <section class="section" id="four-elements">
+      <div class="section-header">
+        <div class="section-number">2</div>
+        <h2 class="section-title">프롬프트 4요소</h2>
+      </div>
+      <p style="margin-bottom: 16px; color: var(--text-secondary); font-size: 15px;">좋은 프롬프트는 아래 4가지를 분명히 말합니다.</p>
+      <div class="four-elements">
+        <div class="element-card">
+          <div class="el-label">🎯 요소 1</div>
+          <h4>CONTEXT</h4>
+          <p>배경과 사용자</p>
+          <div class="el-example">"서울평생교육진흥원 시민 대상 교육 안내입니다."</div>
+        </div>
+        <div class="element-card">
+          <div class="el-label">📋 요소 2</div>
+          <h4>TASK</h4>
+          <p>만들 일</p>
+          <div class="el-example">"교육과정 안내 카드를 HTML로 만들어 주세요."</div>
+        </div>
+        <div class="element-card">
+          <div class="el-label">⚙️ 요소 3</div>
+          <h4>SPEC</h4>
+          <p>상세 요구</p>
+          <div class="el-example">들어갈 내용, 색상, 섹션, 버튼, 모바일 조건</div>
+        </div>
+        <div class="element-card">
+          <div class="el-label">📄 요소 4</div>
+          <h4>FORMAT</h4>
+          <p>출력 형태</p>
+          <div class="el-example">"단일 HTML 파일, CSS/JS 포함, 외부 라이브러리 금지"</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 프롬프트 템플릿 10선 -->
+    <section class="section" id="templates">
+      <div class="section-header">
+        <div class="section-number">3</div>
+        <h2 class="section-title">자주 쓰는 프롬프트 템플릿 10선</h2>
+      </div>
+
+      <!-- Template 1 -->
+      <div class="prompt-card open" id="prompt-1">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-1')">
+          <div class="left">
+            <span class="prompt-num">1</span>
+            <span class="title">빈 페이지 만들기</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">HTML 한 개 파일로 빈 페이지를 만들어 줘.
+가운데에 "OOO"라고 큰 글씨로 보여줘.
+배경은 흰색, 글자는 진한 파란색 #1A2E5A.</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 2 -->
+      <div class="prompt-card" id="prompt-2">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-2')">
+          <div class="left">
+            <span class="prompt-num">2</span>
+            <span class="title">교육과정 카드</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">CONTEXT: 서울평생교육진흥원의 'OOO' 교육과정 안내 카드입니다.
+
+TASK: HTML 한 파일로 카드 1개를 만들어 주세요.
+
+SPEC:
+- 과정명, 부제
+- 정보 4개: 대상, 기간, 시간, 정원
+- 핵심 안내 문장 1줄
+- [신청하기] 버튼
+
+DESIGN:
+- 메인 컬러 #1A2E5A
+- 포인트 컬러 #F5A623
+- 흰 배경, 둥근 모서리, 부드러운 그림자
+- 모바일에서도 읽기 쉽게
+
+FORMAT:
+- 단일 HTML 파일
+- HTML 안에 CSS 포함
+- 외부 라이브러리 사용 금지</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 3 -->
+      <div class="prompt-card" id="prompt-3">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-3')">
+          <div class="left">
+            <span class="prompt-num">3</span>
+            <span class="title">교육과정 소개 풀페이지</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">CONTEXT: 서울평생교육진흥원의 'OOO' 교육과정 소개 페이지입니다.
+시민이 처음 보아도 한눈에 이해되어야 합니다.
+
+TASK: 교육과정 소개 풀페이지 1개를 만들어 주세요.
+
+SPEC:
+1. 상단 네비게이션
+2. 히어로 배너
+3. 교육 개요 카드 4개
+4. 커리큘럼 타임라인
+5. 신청 절차
+6. 문의처 Footer
+
+DESIGN:
+- 메인 #1A2E5A
+- 포인트 #F5A623
+- 공공기관 안내 페이지처럼 신뢰감 있게
+- 모바일 반응형
+
+FORMAT:
+- 단일 HTML 파일 한 개
+- HTML 안에 CSS, JS 모두 포함
+- React 등 프레임워크 사용 금지
+- 외부 라이브러리 사용 금지</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 4 -->
+      <div class="prompt-card" id="prompt-4">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-4')">
+          <div class="left">
+            <span class="prompt-num">4</span>
+            <span class="title">행사 안내 페이지</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">CONTEXT: 서울평생교육진흥원의 'OOO' 행사 안내 페이지입니다.
+
+TASK: 행사 안내 풀페이지 1개를 만들어 주세요.
+
+SPEC:
+1. 상단 네비게이션
+2. 행사 포스터형 히어로 영역
+3. 행사 하이라이트
+4. 타임테이블
+5. 오시는 길
+6. FAQ
+7. 신청 버튼
+
+DESIGN:
+- 메인 #1A2E5A
+- 포인트 #F5A623
+- 카드형 레이아웃
+- 모바일 반응형
+
+FORMAT:
+- 단일 HTML 파일
+- CSS와 JS 포함
+- 외부 라이브러리 사용 금지</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 5 -->
+      <div class="prompt-card" id="prompt-5">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-5')">
+          <div class="left">
+            <span class="prompt-num">5</span>
+            <span class="title">기능 추가 — 신청 폼</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">현재 페이지 하단에 신청 폼 섹션을 추가해줘.
+
+SPEC:
+- 입력 4개: 이름, 연락처, 이메일, 신청 사유
+- [신청하기] 버튼 클릭 시 "신청이 접수되었습니다" alert 표시
+- 제출 후 폼은 숨김 처리
+- 실제 개인정보가 아니라 가상 샘플만 사용
+
+기존 디자인과 섹션 구성은 유지하고,
+단일 HTML 파일 구조도 유지해줘.</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 6 -->
+      <div class="prompt-card" id="prompt-6">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-6')">
+          <div class="left">
+            <span class="prompt-num">6</span>
+            <span class="title">기능 추가 — FAQ 아코디언</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">신청 절차 아래에 FAQ 섹션을 추가해줘.
+
+질문 4개, 클릭하면 답변이 펼쳐지는 아코디언:
+1. 신청은 어떻게 하나요?
+2. 수강료는 있나요?
+3. 준비물이 있나요?
+4. 온라인으로도 참여 가능한가요?
+
+기존 디자인은 유지하고,
+단일 HTML 파일 전체를 다시 정리해줘.</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 7 -->
+      <div class="prompt-card" id="prompt-7">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-7')">
+          <div class="left">
+            <span class="prompt-num">7</span>
+            <span class="title">기능 추가 — 카운트다운 타이머</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">히어로 배너 안에 "행사까지 D-Day" 카운트다운을 추가해줘.
+
+목표 날짜: 2026년 9월 12일 10:00
+오늘 날짜 기준으로 자동 계산하고, 1초마다 갱신되게 해줘.
+
+기존 디자인과 콘텐츠는 유지해줘.</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 8 -->
+      <div class="prompt-card" id="prompt-8">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-8')">
+          <div class="left">
+            <span class="prompt-num">8</span>
+            <span class="title">기능 추가 — 다크모드 토글</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">우측 상단에 다크모드/라이트모드 전환 버튼을 추가해줘.
+
+SPEC:
+- 작은 토글 버튼
+- 클릭 시 전체 색상 부드럽게 전환
+- 사용자의 선택을 localStorage에 저장
+
+기존 섹션 구성은 유지해줘.</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 9 -->
+      <div class="prompt-card" id="prompt-9">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-9')">
+          <div class="left">
+            <span class="prompt-num">9</span>
+            <span class="title">디자인 개선</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">아래 조건으로 디자인만 개선해줘.
+
+- 공공기관 교육 안내 페이지처럼 신뢰감 있게
+- 메인 색상은 #1A2E5A 유지
+- 포인트 컬러는 #F5A623 사용
+- 제목은 더 크고 명확하게
+- 섹션 간 여백은 72px 이상
+- 모바일에서는 버튼이 화면 밖으로 나가지 않게
+
+콘텐츠와 기능은 변경하지 말고,
+단일 HTML 파일 전체를 다시 출력해줘.</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 10 -->
+      <div class="prompt-card" id="prompt-10">
+        <div class="prompt-card-header" onclick="togglePrompt('prompt-10')">
+          <div class="left">
+            <span class="prompt-num">10</span>
+            <span class="title">오류 수정</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-code-wrap">
+            <pre class="prompt-code">현재 결과물에서 다음 문제가 있어.
+
+문제:
+1. [예: 모바일에서 메뉴가 한 줄에 들어가지 않음]
+2. [예: 신청하기 버튼이 눌리지 않음]
+3. [예: FAQ 답변 간격이 너무 좁음]
+
+위 문제만 수정해줘.
+기존 디자인과 문구는 유지하고,
+단일 HTML 파일 전체를 다시 출력해줘.</pre>
+            <button class="copy-btn" onclick="copyPrompt(this)" title="복사하기">📋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 막혔을 때 바로 쓰는 문장 -->
+    <section class="section" id="quick-fix">
+      <div class="section-header">
+        <div class="section-number">4</div>
+        <h2 class="section-title">막혔을 때 바로 쓰는 문장</h2>
+      </div>
+      <div class="quick-fix-grid">
+        <div class="quick-fix-item">
+          <span class="fix-situation">React로 만들어짐</span>
+          <div class="fix-prompt-wrap">
+            <span class="fix-prompt-text">단일 HTML 파일로 다시 만들어줘. React, npm, 외부 라이브러리 사용 금지.</span>
+            <button class="fix-copy-btn" onclick="copyFix(this, '단일 HTML 파일로 다시 만들어줘. React, npm, 외부 라이브러리 사용 금지.')"
+              title="복사">📋</button>
+          </div>
+        </div>
+        <div class="quick-fix-item">
+          <span class="fix-situation">한글 깨짐</span>
+          <div class="fix-prompt-wrap">
+            <span class="fix-prompt-text">코드 맨 위에 &lt;meta charset="UTF-8"&gt;가 들어가게 수정해줘.</span>
+            <button class="fix-copy-btn" onclick="copyFix(this, '코드 맨 위에 <meta charset=&quot;UTF-8&quot;>가 들어가게 수정해줘.')"
+              title="복사">📋</button>
+          </div>
+        </div>
+        <div class="quick-fix-item">
+          <span class="fix-situation">버튼 안 눌림</span>
+          <div class="fix-prompt-wrap">
+            <span class="fix-prompt-text">버튼 클릭 이벤트가 실제로 작동하도록 JavaScript를 수정해줘.</span>
+            <button class="fix-copy-btn" onclick="copyFix(this, '버튼 클릭 이벤트가 실제로 작동하도록 JavaScript를 수정해줘.')"
+              title="복사">📋</button>
+          </div>
+        </div>
+        <div class="quick-fix-item">
+          <span class="fix-situation">모바일 깨짐</span>
+          <div class="fix-prompt-wrap">
+            <span class="fix-prompt-text">768px와 480px 기준으로 모바일 반응형을 보강해줘.</span>
+            <button class="fix-copy-btn" onclick="copyFix(this, '768px와 480px 기준으로 모바일 반응형을 보강해줘.')"
+              title="복사">📋</button>
+          </div>
+        </div>
+        <div class="quick-fix-item">
+          <span class="fix-situation">결과가 너무 복잡함</span>
+          <div class="fix-prompt-wrap">
+            <span class="fix-prompt-text">섹션을 네비게이션, 히어로, 핵심 정보, 신청 안내 4개로 줄여줘.</span>
+            <button class="fix-copy-btn" onclick="copyFix(this, '섹션을 네비게이션, 히어로, 핵심 정보, 신청 안내 4개로 줄여줘.')"
+              title="복사">📋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 업무 적용 체크리스트 -->
+    <section class="section" id="workbook">
+      <div class="section-header">
+        <div class="section-number">5</div>
+        <h2 class="section-title">업무 적용 체크리스트</h2>
+      </div>
+      <div class="workbook">
+        <h3>✏️ 나의 업무 적용 플래너</h3>
+        <div class="field">
+          <label for="wb-reduce">내가 줄이고 싶은 업무</label>
+          <textarea id="wb-reduce" placeholder="예: 교육과정 안내 페이지를 매번 디자이너에게 요청하는 업무"></textarea>
+        </div>
+        <div class="field">
+          <label for="wb-tool">만들고 싶은 도구</label>
+          <textarea id="wb-tool" placeholder="예: 교육과정 안내 웹페이지 자동 생성기"></textarea>
+        </div>
+        <div class="field">
+          <label for="wb-info">사용할 정보</label>
+          <textarea id="wb-info" placeholder="예: 교육과정 DB, 브랜드 가이드, 기존 안내문 템플릿"></textarea>
+        </div>
+        <div class="field">
+          <label for="wb-time">예상 시간</label>
+          <select id="wb-time">
+            <option value="">선택해주세요</option>
+            <option value="30분">30분</option>
+            <option value="1시간">1시간</option>
+            <option value="반나절">반나절</option>
+            <option value="하루">하루</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wb-action">다음 주 첫 번째 행동</label>
+          <input type="text" id="wb-action" placeholder="예: Google AI Studio에서 우리 팀 교육과정 카드 만들기">
+        </div>
+        <button class="workbook-save-btn" onclick="saveWorkbook()">
+          💾 내 기기에 저장
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 6: 제출 전 10초 점검 -->
+    <section class="section" id="checklist">
+      <div class="section-header">
+        <div class="section-number">6</div>
+        <h2 class="section-title">제출 전 10초 점검</h2>
+      </div>
+      <div class="checklist-section">
+        <div class="checklist-card" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label>교육명, 날짜, 장소가 정확한가?</label>
+        </div>
+        <div class="checklist-card" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label>신청 버튼이나 링크가 작동하는가?</label>
+        </div>
+        <div class="checklist-card" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label>모바일에서 읽기 쉬운가?</label>
+        </div>
+        <div class="checklist-card" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label>개인정보·내부 기밀이 들어가지 않았는가?</label>
+        </div>
+        <div class="checklist-card" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label>FAQ 답변이 시민 입장에서 자연스러운가?</label>
+        </div>
+        <div class="checklist-card" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label>담당자가 나중에 수정하기 쉬운가?</label>
+        </div>
+        <div class="checklist-card" onclick="toggleCheck(this)">
+          <input type="checkbox">
+          <label>공공기관 안내문 톤에 맞는가?</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer-quote">
+      <blockquote>
+        "AI는 협업 도구이고,<br>최종 판단은 사람이 합니다."
+      </blockquote>
+      <div class="footer-meta">
+        서울평생교육진흥원 바이브코딩 특강 | 2026.06.26<br>
+        이 핸드아웃을 저장(Ctrl+S)하여 두고두고 사용하세요.
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()" aria-label="맨 위로">↑</button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ─── Theme Toggle ───
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? '' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '🌙 다크모드' : '☀️ 라이트모드';
+      localStorage.setItem('handout-theme', isDark ? 'light' : 'dark');
+    }
+
+    // Restore theme
+    (function () {
+      const saved = localStorage.getItem('handout-theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').textContent = '☀️ 라이트모드';
+      }
+    })();
+
+    // ─── Prompt Card Toggle ───
+    function togglePrompt(id) {
+      const card = document.getElementById(id);
+      card.classList.toggle('open');
+    }
+
+    function expandAll() {
+      const cards = document.querySelectorAll('.prompt-card');
+      const allOpen = Array.from(cards).every(c => c.classList.contains('open'));
+      cards.forEach(c => {
+        if (allOpen) {
+          c.classList.remove('open');
+        } else {
+          c.classList.add('open');
+        }
+      });
+    }
+
+    // ─── Copy Prompt ───
+    function copyPrompt(btn) {
+      const code = btn.previousElementSibling;
+      const text = code.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add('copied');
+        btn.textContent = '✅';
+        showToast('📋 프롬프트가 복사되었습니다!');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = '📋';
+        }, 2000);
+      });
+    }
+
+    function copyFix(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add('copied');
+        btn.textContent = '✅';
+        showToast('📋 문장이 복사되었습니다!');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = '📋';
+        }, 2000);
+      });
+    }
+
+    function copyColor(color) {
+      navigator.clipboard.writeText(color).then(() => {
+        showToast('🎨 색상 코드 ' + color + ' 복사됨!');
+      });
+    }
+
+    // ─── Toast ───
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // ─── Checklist Toggle ───
+    function toggleCheck(card) {
+      const cb = card.querySelector('input[type="checkbox"]');
+      cb.checked = !cb.checked;
+      card.classList.toggle('checked', cb.checked);
+      saveChecklistState();
+    }
+
+    function saveChecklistState() {
+      const cards = document.querySelectorAll('.checklist-card');
+      const state = Array.from(cards).map(c => c.querySelector('input').checked);
+      localStorage.setItem('handout-checklist', JSON.stringify(state));
+    }
+
+    function restoreChecklistState() {
+      const saved = localStorage.getItem('handout-checklist');
+      if (!saved) return;
+      const state = JSON.parse(saved);
+      const cards = document.querySelectorAll('.checklist-card');
+      cards.forEach((c, i) => {
+        if (state[i]) {
+          c.querySelector('input').checked = true;
+          c.classList.add('checked');
+        }
+      });
+    }
+    restoreChecklistState();
+
+    // ─── Workbook ───
+    function saveWorkbook() {
+      const data = {
+        reduce: document.getElementById('wb-reduce').value,
+        tool: document.getElementById('wb-tool').value,
+        info: document.getElementById('wb-info').value,
+        time: document.getElementById('wb-time').value,
+        action: document.getElementById('wb-action').value,
+      };
+      localStorage.setItem('handout-workbook', JSON.stringify(data));
+      showToast('💾 업무 적용 체크리스트가 저장되었습니다!');
+    }
+
+    function restoreWorkbook() {
+      const saved = localStorage.getItem('handout-workbook');
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      document.getElementById('wb-reduce').value = data.reduce || '';
+      document.getElementById('wb-tool').value = data.tool || '';
+      document.getElementById('wb-info').value = data.info || '';
+      document.getElementById('wb-time').value = data.time || '';
+      document.getElementById('wb-action').value = data.action || '';
+    }
+    restoreWorkbook();
+
+    // ─── Mobile Nav ───
+    function toggleMobileNav() {
+      document.getElementById('sideNav').classList.toggle('open');
+      document.getElementById('navOverlay').classList.toggle('open');
+    }
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.side-nav a').forEach(a => {
+      a.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          document.getElementById('sideNav').classList.remove('open');
+          document.getElementById('navOverlay').classList.remove('open');
+        }
+      });
+    });
+
+    // ─── Active Nav Tracking ───
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.side-nav a[data-section]');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.side-nav a[data-section="${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-100px 0px -60% 0px', threshold: 0 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // ─── Scroll to Top ───
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+
+</html>
